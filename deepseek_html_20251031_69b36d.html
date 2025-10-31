@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be The You - Visual Website Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #7C3AED;
+            --primary-light: #8B5CF6;
+            --primary-dark: #6D28D9;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --light: #F8FAFC;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --light-gray: #E2E8F0;
+            --danger: #EF4444;
+            --success: #10B981;
+        }
+
+        body {
+            background-color: #F1F5F9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .logo-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 10px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .component-item {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: grab;
+            transition: all 0.2s ease;
+            border: 1px solid var(--light-gray);
+        }
+
+        .component-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-light);
+        }
+
+        .component-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .component-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Main Editor Area */
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #F1F5F9;
+        }
+
+        .editor-toolbar {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toolbar-btn {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            transition: all 0.2s ease;
+        }
+
+        .toolbar-btn:hover {
+            background-color: var(--light);
+        }
+
+        .toolbar-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .canvas-container {
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .canvas {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 800px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone {
+            min-height: 100px;
+            border: 2px dashed var(--light-gray);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            background-color: rgba(248, 250, 252, 0.5);
+        }
+
+        .drop-zone.active {
+            border-color: var(--primary);
+            background-color: rgba(124, 58, 237, 0.05);
+        }
+
+        .drop-zone.highlight {
+            border-color: var(--success);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .drop-hint {
+            color: var(--gray);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .drop-hint i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-light);
+        }
+
+        .element {
+            position: relative;
+            margin: 10px;
+            padding: 15px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .element:hover {
+            border: 1px dashed var(--primary-light);
+        }
+
+        .element.selected {
+            border: 1px solid var(--primary);
+            background-color: rgba(124, 58, 237, 0.05);
+        }
+
+        .element-controls {
+            position: absolute;
+            top: -30px;
+            right: 0;
+            background-color: var(--primary);
+            border-radius: 6px;
+            display: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .element:hover .element-controls {
+            display: flex;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.2s;
+        }
+
+        .control-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Property Panel */
+        .property-panel {
+            width: 300px;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .property-group {
+            margin-bottom: 25px;
+        }
+
+        .property-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-title i {
+            color: var(--primary);
+        }
+
+        .property-item {
+            margin-bottom: 15px;
+        }
+
+        .property-label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .property-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: border 0.2s;
+        }
+
+        .property-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .color-picker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-sample {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--light-gray);
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Template Thumbnails */
+        .template-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .template-thumb {
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .template-thumb:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .template-thumb img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .template-name {
+            padding: 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            background-color: var(--light);
+            font-weight: 500;
+        }
+
+        /* Tutorial Section */
+        .tutorial-section {
+            background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+            color: white;
+        }
+
+        .tutorial-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tutorial-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tutorial-step {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            color: var(--primary);
+            border-radius: 50%;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .step-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 20px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .property-panel {
+                width: 250px;
+            }
+            
+            .sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: absolute;
+                left: -280px;
+                z-index: 100;
+                height: 100%;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .property-panel {
+                position: absolute;
+                right: -300px;
+                z-index: 100;
+                height: 100%;
+            }
+            
+            .property-panel.active {
+                right: 0;
+            }
+        }
+
+        /* Animation for elements */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .element {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-feather-alt"></i>
+            </div>
+            <span>Be The You</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline">
+                <i class="fas fa-save"></i> Save Draft
+            </button>
+            <button class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Publish Website
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>Basic Elements</span>
+                </div>
+                <div class="components-grid">
+                    <div class="component-item" draggable="true" data-type="header">
+                        <div class="component-icon">
+                            <i class="fas fa-heading"></i>
+                        </div>
+                        <div class="component-name">Header</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="text">
+                        <div class="component-icon">
+                            <i class="fas fa-paragraph"></i>
+                        </div>
+                        <div class="component-name">Text</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="image">
+                        <div class="component-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="component-name">Image</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="button">
+                        <div class="component-icon">
+                            <i class="fas fa-square"></i>
+                        </div>
+                        <div class="component-name">Button</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="divider">
+                        <div class="component-icon">
+                            <i class="fas fa-minus"></i>
+                        </div>
+                        <div class="component-name">Divider</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="spacer">
+                        <div class="component-icon">
+                            <i class="fas fa-arrows-alt-v"></i>
+                        </div>
+                        <div class="component-name">Spacer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>Layout Sections</span>
+                </div>
+                <div class="components-grid">
+                    <div class="component-item" draggable="true" data-type="section">
+                        <div class="component-icon">
+                            <i class="fas fa-square-full"></i>
+                        </div>
+                        <div class="component-name">Section</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="columns">
+                        <div class="component-icon">
+                            <i class="fas fa-columns"></i>
+                        </div>
+                        <div class="component-name">Columns</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="card">
+                        <div class="component-icon">
+                            <i class="far fa-square"></i>
+                        </div>
+                        <div class="component-name">Card</div>
+                    </div>
+                    <div class="component-item" draggable="true" data-type="footer">
+                        <div class="component-icon">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <div class="component-name">Footer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">
+                    <span>Templates</span>
+                </div>
+                <div class="template-thumbnails">
+                    <div class="template-thumb" data-type="landing">
+                        <div style="background: linear-gradient(135deg, #7C3AED, #8B5CF6); height: 120px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-home fa-2x"></i>
+                        </div>
+                        <div class="template-name">Landing Page</div>
+                    </div>
+                    <div class="template-thumb" data-type="blog">
+                        <div style="background: linear-gradient(135deg, #10B981, #34D399); height: 120px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-blog fa-2x"></i>
+                        </div>
+                        <div class="template-name">Blog Layout</div>
+                    </div>
+                    <div class="template-thumb" data-type="portfolio">
+                        <div style="background: linear-gradient(135deg, #F59E0B, #FBBF24); height: 120px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-briefcase fa-2x"></i>
+                        </div>
+                        <div class="template-name">Portfolio</div>
+                    </div>
+                    <div class="template-thumb" data-type="business">
+                        <div style="background: linear-gradient(135deg, #EF4444, #F87171); height: 120px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-building fa-2x"></i>
+                        </div>
+                        <div class="template-name">Business</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-area">
+            <div class="editor-toolbar">
+                <div class="toolbar-actions">
+                    <button class="toolbar-btn active">
+                        <i class="fas fa-desktop"></i> Desktop
+                    </button>
+                    <button class="toolbar-btn">
+                        <i class="fas fa-tablet-alt"></i> Tablet
+                    </button>
+                    <button class="toolbar-btn">
+                        <i class="fas fa-mobile-alt"></i> Mobile
+                    </button>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="toolbar-btn">
+                        <i class="fas fa-undo"></i> Undo
+                    </button>
+                    <button class="toolbar-btn">
+                        <i class="fas fa-redo"></i> Redo
+                    </button>
+                    <button class="toolbar-btn">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <div class="canvas">
+                    <div class="drop-zone" id="main-drop-zone">
+                        <div class="drop-hint">
+                            <i class="fas fa-magic"></i>
+                            <p>Drag elements from the left panel and drop here</p>
+                            <p>Or choose a template to get started quickly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-panel">
+            <div class="property-group">
+                <div class="property-title">
+                    <i class="fas fa-cube"></i>
+                    <span>Selected Element</span>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Element Type</label>
+                    <input type="text" class="property-input" value="None" disabled>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Element ID</label>
+                    <input type="text" class="property-input" value="element-0" disabled>
+                </div>
+            </div>
+
+            <div class="property-group">
+                <div class="property-title">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Layout</span>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Width</label>
+                    <input type="text" class="property-input" value="100%">
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Height</label>
+                    <input type="text" class="property-input" value="auto">
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Padding</label>
+                    <input type="text" class="property-input" value="15px">
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Margin</label>
+                    <input type="text" class="property-input" value="10px">
+                </div>
+            </div>
+
+            <div class="property-group">
+                <div class="property-title">
+                    <i class="fas fa-palette"></i>
+                    <span>Appearance</span>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Background Color</label>
+                    <div class="color-picker">
+                        <div class="color-sample" style="background-color: #ffffff;"></div>
+                        <input type="text" class="property-input" value="#ffffff">
+                    </div>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Text Color</label>
+                    <div class="color-picker">
+                        <div class="color-sample" style="background-color: #1E293B;"></div>
+                        <input type="text" class="property-input" value="#1E293B">
+                    </div>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Border</label>
+                    <input type="text" class="property-input" value="1px solid #E2E8F0">
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Border Radius</label>
+                    <input type="text" class="property-input" value="8px">
+                </div>
+            </div>
+
+            <div class="property-group">
+                <div class="property-title">
+                    <i class="fas fa-font"></i>
+                    <span>Typography</span>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Font Family</label>
+                    <select class="property-input">
+                        <option>Poppins, sans-serif</option>
+                        <option>Segoe UI, sans-serif</option>
+                        <option>Arial, sans-serif</option>
+                        <option>Georgia, serif</option>
+                    </select>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Font Size</label>
+                    <input type="text" class="property-input" value="16px">
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Font Weight</label>
+                    <select class="property-input">
+                        <option>Normal</option>
+                        <option>Bold</option>
+                        <option>Lighter</option>
+                    </select>
+                </div>
+                <div class="property-item">
+                    <label class="property-label">Text Align</label>
+                    <select class="property-input">
+                        <option>Left</option>
+                        <option>Center</option>
+                        <option>Right</option>
+                        <option>Justify</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tutorial-section">
+        <div class="tutorial-title">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Create Your Dream Website in 4 Simple Steps</span>
+        </div>
+        <div class="tutorial-steps">
+            <div class="tutorial-step">
+                <div class="step-number">1</div>
+                <div class="step-title">Drag & Drop Elements</div>
+                <div class="step-description">Choose from the sidebar and drag elements to the canvas. Position them exactly where you want.</div>
+            </div>
+            <div class="tutorial-step">
+                <div class="step-number">2</div>
+                <div class="step-title">Customize Appearance</div>
+                <div class="step-description">Select any element and modify its properties using the right panel. Change colors, fonts, spacing and more.</div>
+            </div>
+            <div class="tutorial-step">
+                <div class="step-number">3</div>
+                <div class="step-title">Preview Your Site</div>
+                <div class="step-description">Check how your website looks on different devices using the preview options.</div>
+            </div>
+            <div class="tutorial-step">
+                <div class="step-number">4</div>
+                <div class="step-title">Publish Online</div>
+                <div class="step-description">When you're satisfied with your design, publish it with one click to make it live on the web.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-feather-alt"></i>
+                <span>Be The You</span>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Help Center</a>
+                <a href="#" class="footer-link">Tutorials</a>
+                <a href="#" class="footer-link">Templates</a>
+                <a href="#" class="footer-link">Pricing</a>
+                <a href="#" class="footer-link">Contact Us</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Be The You. Express yourself, build your vision. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZones = document.querySelectorAll('.drop-zone');
+            const componentItems = document.querySelectorAll('.component-item');
+            const templateThumbs = document.querySelectorAll('.template-thumb');
+            let draggedElement = null;
+
+            // Add event listeners for drag and drop
+            componentItems.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    draggedElement = this.cloneNode(true);
+                    e.dataTransfer.setData('text/plain', this.getAttribute('data-type'));
+                    this.classList.add('dragging');
+                });
+
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('highlight');
+                });
+
+                zone.addEventListener('dragleave', function() {
+                    this.classList.remove('highlight');
+                });
+
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('highlight');
+                    
+                    const elementType = e.dataTransfer.getData('text/plain');
+                    createElement(elementType, this);
+                });
+            });
+
+            // Function to create a new element in the canvas
+            function createElement(type, parent) {
+                const element = document.createElement('div');
+                element.className = 'element';
+                element.setAttribute('data-type', type);
+                
+                // Create element controls
+                const controls = document.createElement('div');
+                controls.className = 'element-controls';
+                
+                const moveBtn = document.createElement('button');
+                moveBtn.className = 'control-btn';
+                moveBtn.innerHTML = '<i class="fas fa-arrows-alt"></i>';
+                
+                const editBtn = document.createElement('button');
+                editBtn.className = 'control-btn';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'control-btn';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                
+                controls.appendChild(moveBtn);
+                controls.appendChild(editBtn);
+                controls.appendChild(deleteBtn);
+                element.appendChild(controls);
+                
+                // Add content based on element type
+                switch(type) {
+                    case 'header':
+                        element.innerHTML += '<h2 style="margin: 0; color: #1E293B;">This is a Heading</h2>';
+                        break;
+                    case 'text':
+                        element.innerHTML += '<p style="margin: 0; color: #64748B;">This is a paragraph of text. You can edit this content by clicking on it.</p>';
+                        break;
+                    case 'image':
+                        element.innerHTML += '<div style="text-align: center; padding: 30px; background-color: #F8FAFC; border-radius: 8px;"><i class="fas fa-image" style="font-size: 3rem; color: #CBD5E1;"></i><p style="margin-top: 10px; color: #94A3B8;">Image Placeholder</p></div>';
+                        break;
+                    case 'button':
+                        element.innerHTML += '<button style="background: linear-gradient(135deg, #7C3AED, #8B5CF6); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 500;">Click Me</button>';
+                        break;
+                    case 'divider':
+                        element.innerHTML += '<hr style="border: none; border-top: 1px solid #E2E8F0; margin: 10px 0;">';
+                        break;
+                    case 'spacer':
+                        element.innerHTML += '<div style="height: 50px;"></div>';
+                        break;
+                    case 'section':
+                        element.innerHTML += '<div style="padding: 40px; background: linear-gradient(135deg, #F8FAFC, #F1F5F9); border-radius: 10px; min-height: 150px; display: flex; align-items: center; justify-content: center; color: #64748B;">Section Content</div>';
+                        break;
+                    case 'columns':
+                        element.innerHTML += '<div style="display: flex; gap: 20px;"><div style="flex: 1; padding: 20px; background-color: #F8FAFC; border-radius: 8px; text-align: center;">Column 1</div><div style="flex: 1; padding: 20px; background-color: #F8FAFC; border-radius: 8px; text-align: center;">Column 2</div></div>';
+                        break;
+                    case 'card':
+                        element.innerHTML += '<div style="border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; max-width: 300px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);"><div style="height: 150px; background: linear-gradient(135deg, #7C3AED, #8B5CF6);"></div><div style="padding: 20px;"><h3 style="margin-bottom: 10px; color: #1E293B;">Card Title</h3><p style="color: #64748B; margin: 0;">This is a card component with some sample content.</p></div></div>';
+                        break;
+                    case 'footer':
+                        element.innerHTML += '<div style="padding: 40px; background: linear-gradient(135deg, #1E293B, #334155); color: white; text-align: center; border-radius: 10px;">Footer Content</div>';
+                        break;
+                    default:
+                        element.innerHTML += '<p>New Element</p>';
+                }
+                
+                // If the parent is the main drop zone, replace the hint
+                if (parent.id === 'main-drop-zone') {
+                    parent.innerHTML = '';
+                }
+                
+                parent.appendChild(element);
+                
+                // Add click event to select element
+                element.addEventListener('click', function(e) {
+                    if (e.target.closest('.control-btn')) return;
+                    
+                    // Remove selected class from all elements
+                    document.querySelectorAll('.element').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked element
+                    this.classList.add('selected');
+                    
+                    // Update property panel
+                    updatePropertyPanel(type);
+                });
+                
+                // Add delete functionality
+                deleteBtn.addEventListener('click', function() {
+                    element.remove();
+                    
+                    // If no elements left, show the drop hint again
+                    if (parent.id === 'main-drop-zone' && parent.children.length === 0) {
+                        parent.innerHTML = '<div class="drop-hint"><i class="fas fa-magic"></i><p>Drag elements from the left panel and drop here</p><p>Or choose a template to get started quickly</p></div>';
+                    }
+                });
+            }
+            
+            // Function to update property panel based on selected element
+            function updatePropertyPanel(type) {
+                const elementTypeInput = document.querySelector('.property-input[value="None"]');
+                if (elementTypeInput) {
+                    elementTypeInput.value = type.charAt(0).toUpperCase() + type.slice(1);
+                }
+            }
+            
+            // Add click event to template thumbnails to load a template
+            templateThumbs.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    loadTemplate(type);
+                });
+            });
+            
+            // Function to load a template
+            function loadTemplate(type) {
+                const mainDropZone = document.getElementById('main-drop-zone');
+                mainDropZone.innerHTML = '';
+                
+                // In a real application, this would load a predefined template structure
+                // For this demo, we'll just add a few elements based on the template type
+                createElement('header', mainDropZone);
+                createElement('section', mainDropZone);
+                
+                if (type === 'landing') {
+                    createElement('text', mainDropZone);
+                    createElement('button', mainDropZone);
+                    createElement('image', mainDropZone);
+                } else if (type === 'blog') {
+                    createElement('text', mainDropZone);
+                    createElement('divider', mainDropZone);
+                    createElement('text', mainDropZone);
+                } else if (type === 'portfolio') {
+                    createElement('columns', mainDropZone);
+                    createElement('card', mainDropZone);
+                } else if (type === 'business') {
+                    createElement('text', mainDropZone);
+                    createElement('columns', mainDropZone);
+                    createElement('footer', mainDropZone);
+                }
+                
+                // Show a notification
+                alert(`Loaded ${type} template! You can now customize it by dragging more elements or editing the existing ones.`);
+            }
+        });
+    </script>
+</body>
+</html>
